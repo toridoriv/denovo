@@ -19,12 +19,7 @@
     internalization.translateWebsiteWithSelected.bind(internalization),
   );
 
-  window.navigation.addEventListener("navigate", (event) => {
-    if (event.navigationType !== "traverse") return;
-
-    pageRouter.goTo(new URL(event.destination.url).hash);
-  });
-
+  pageRouter.init(globalThis.window);
   pageRouter.goTo(window.location.hash);
   pageRouter.setLocalAnchorHandlers();
 

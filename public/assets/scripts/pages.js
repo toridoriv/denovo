@@ -184,4 +184,30 @@ class PageRouter {
     $("main").html(PAGES[path]);
     this.internalization.applyTranslation($("main"));
   }
+
+  /**
+   * Initializes the page router in the given window.
+   *
+   * **NOTE:** This contains the logic for adding the listener in both new and old browsers.
+   *
+   * @param {Window} window
+   */
+  init(window) {
+    if (window?.navigation) {
+      window.navigation.addEventListener("navigate", (event) => {
+        if (event.navigationType !== "traverse") return;
+
+        this.goTo(new URL(event.destination.url).hash);
+      });
+
+      return this;
+    }
+
+    window.addEventListener("hashchange", (event) => {
+      event.preventDefault();
+      this.goTo(new URL(event.newURL).hash);
+    });
+
+    return this;
+  }
 }
